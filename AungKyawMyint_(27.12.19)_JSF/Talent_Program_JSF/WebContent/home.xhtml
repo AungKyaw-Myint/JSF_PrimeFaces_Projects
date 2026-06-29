@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+	<title>Home Page</title>
+</h:head>
+<h:body>
+	<h1>Home Page</h1>
+	<h:form>
+		<h:commandLink action="#{userInfo.login()}" value="Home" /> |
+		<h:commandLink action="#{userInfo.allData()}" value="Profile" /> |
+		<h:commandLink action="#{userInfo.logout()}" value="Logout" />
+	</h:form>
+	<hr />
+	<h:panelGrid columns="2">
+			
+		<h:outputLabel for="name" value="Name : " />
+		<h:outputText id="name" value="#{userInfo.name}"></h:outputText>
+		
+		<h:outputLabel for="username" value="Username : " />
+		<h:outputText id="username" value="#{userInfo.username}"></h:outputText>
+		
+		<h:outputLabel for="age" value="Age : " />
+		<h:outputText id="age" value="#{userInfo.age}"></h:outputText>
+		
+		<h:outputText for="gender" value="Gender : " />
+		<h:outputText id="gender" value="#{userInfo.gender}"></h:outputText>
+		
+		<h:outputLabel for="email" value="Email : " />
+		<h:outputText id="email" value="#{userInfo.email}"></h:outputText>
+		
+		<h:outputLabel for="country" value="Country : " />
+		<h:outputText id="country" value="#{userInfo.country}"></h:outputText>
+		
+		<!-- 
+		<ui:repeat value = "#{userInfo.hobby}" var = "s">		
+	       #{s}
+	    </ui:repeat> 
+		 -->
+	</h:panelGrid>
+</h:body>
+</html>

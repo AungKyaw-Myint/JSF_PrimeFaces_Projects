@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+	<title>Register Page</title>
+</h:head>
+<h:body>
+	<h1>Login Page</h1>
+	<h:form>
+		<h:messages style="color:red;margin:8px;" /> 
+		<h:panelGrid columns="2">
+			<h:outputText for="username" value="Username : " />
+			<h:inputText id="username" value="#{user.email}" />
+			
+			<h:outputText for="password" value="Password : " />
+			<h:inputSecret id="password" value="#{user.pass}" />
+			
+			<h:commandButton value="Login" action="#{user.login()}"></h:commandButton>
+			<h:commandButton value="Register" action="register" />
+		</h:panelGrid>
+	</h:form>
+</h:body>
+</html>

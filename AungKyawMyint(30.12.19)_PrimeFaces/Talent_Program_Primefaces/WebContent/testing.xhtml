@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' ?>  
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  
+		xmlns:h="http://xmlns.jcp.org/jsf/html"
+		xmlns:f="http://java.sun.com/jsf/core"
+		xmlns:p="http://primefaces.org/ui">  
+<h:head>  
+	<title>Register</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+</h:head>  
+<h:body> 
+	<h2>Register Page</h2>
+
+<h:form>
+    <p:panel id="panel" header="New User">
+ 
+        <p:messages id="msgs" />
+ 
+        <h:panelGrid columns="4" cellpadding="5">
+            <p:outputLabel for="firstname" value="Firstname:" />
+            <p:inputText id="firstname" value="#{userView.firstname}" required="true" label="Firstname">
+                <f:validateLength minimum="2" />
+            </p:inputText>
+            <p:message for="firstname" display="icon" />
+            <p:message for="firstname" />
+ 
+            <p:outputLabel for="lastname" value="Lastname:" />
+            <p:inputText id="lastname" value="#{userView.lastname}" label="Lastname" required="true">
+                <f:validateLength minimum="2" />
+                <p:ajax update="msgLastname" event="keyup" />
+            </p:inputText>
+            <p:message for="lastname" id="msgLastname" display="icon" />
+            <p:message for="lastname" />
+ 
+        </h:panelGrid>
+ 
+        <p:commandButton value="Save" update="panel" action="#{userView.save}" icon="pi pi-check" />
+    </p:panel>
+    </h:form>
+    
+    <!-- password -->
+    <h:outputText value="Feedback: " />
+        <p:password id="feedback" value="#{userView.firstname}" feedback="true" />
+        
+        <!-- password -->
+         <h:panelGrid columns="2" id="matchGrid" cellpadding="5">                   
+        <h:outputLabel for="pwd1" value="Password 1: *" />
+        <p:password id="pwd1" value="#{passwordView.password5}" match="pwd2" label="Password 1" required="true" />
+ 
+        <h:outputLabel for="pwd2" value="Password 2: *" />
+        <p:password id="pwd2" value="#{passwordView.password5}" label="Password 2" required="true" />
+    </h:panelGrid>
+    
+    <!-- select -->
+    <h:panelGrid columns="1" style="margin-bottom:10px" cellpadding="5">
+        <p:selectBooleanCheckbox value="#{selectBooleanView.value1}" itemLabel="Basic"/>
+ 
+        <p:selectBooleanCheckbox value="#{selectBooleanView.value2}" itemLabel="Ajax">
+            <p:ajax update="msg" listener="#{selectBooleanView.addMessage}" />
+        </p:selectBooleanCheckbox>
+    </h:panelGrid>
+    
+    <!-- show data & change -->
+    <h:outputLabel for="ajax" value="Ajax:" />
+        <p:inplace id="ajax" editor="true">
+            <p:inputText value="#{inplaceView.text}" required="true" label="text" />
+        </p:inplace>
+    
+    <!-- date -->
+        <p:outputLabel for="german" value="German:" />
+        <p:calendar id="german" value="#{calendarView.date5}" locale="de" navigator="true" pattern="yyyy-MMM-dd" />
+    
+    <!-- 
+    <p:outputLabel for="month" value="Month Picker:" />
+        <p:datePicker id="month" view="month" value="#{userView.firstname}" pattern="MM/yyyy" yearNavigator="true" yearRange="2000:2030" />
+     -->
+    <!--  -->
+		    <p:ajaxStatus style="display:block;margin-bottom:2em;height:24px;">
+		    <f:facet name="default">
+		        <h:outputText value="Status: StandBy" />
+		    </f:facet>
+		     
+		    <f:facet name="start">
+		        <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+		    </f:facet>
+		 
+		    <f:facet name="complete">
+		        <h:outputText value="Status: Completed" />
+		    </f:facet>
+		</p:ajaxStatus>
+		 
+		<p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+		             
+		<p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+		    <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+		</p:dialog>
+		 
+		<h:form>
+		    <p:commandButton value="Send" icon="pi pi-refresh" />
+		</h:form>
+
+
+</h:body>  
+</html>  

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+	<title>Register Page</title>
+</h:head>
+<h:body>
+	<h:form>
+		<h1>Register Page</h1>
+		<h:panelGrid columns="3">
+			
+			<h:outputLabel for="name" value="Name : " />
+			<h:inputText id="name" value="#{userInfo.name}" required="true" requiredMessage="Please enter name!" validatorMessage="Name length must be 3~12!">
+				<f:validateLength minimum="3" maximum="12" /> 
+			</h:inputText>
+			<h:message for="name" style="color: red;" ></h:message>
+			
+			<h:outputLabel for="username" value="Username : " />
+			<h:inputText id="username" value="#{userInfo.username}" required="true" requiredMessage="Please enter Username!" validatorMessage="Username length must be 5~12!">
+				<f:validateLength minimum="5" maximum="12" /> 
+			</h:inputText>
+			<h:message for="username" style="color: red;" ></h:message>
+			
+			<h:outputLabel for="password" value="Password : " />
+			<h:inputSecret id="password" value="#{userInfo.password}" required="true" requiredMessage="Please enter password">
+				<f:validator validatorId="passwordValidator" />
+				<f:attribute name="confirmPassword" value="#{confirmPassword}" />
+			</h:inputSecret>
+			<h:message for="password" style="color: red;" />
+		
+			<h:outputLabel for="confirmPassword" value="Confirm password : " />
+			<h:inputSecret id="confirmPassword" required="true" binding="#{confirmPassword}" requiredMessage="Please enter confirm password" />
+			<h:message for="confirmPassword" style="color: red;" />
+			
+			<h:outputLabel for="age" value="Age : " />
+			<h:inputText id="age" value="#{userInfo.age}" required="true" requiredMessage="Age is Require!" validatorMessage="Age must be Number 10~120!" >
+				<f:validateLongRange minimum="10" maximum="120"></f:validateLongRange>
+			</h:inputText>
+			<h:message for="age" style="color: red;" />
+			
+			<h:outputText for="gender" value="Gender : " />
+			<h:selectOneRadio id="gender" value="#{userInfo.gender}" required="true" requiredMessage="Choose gender!">
+				<f:selectItem itemValue="M" itemLabel="Male" />
+				<f:selectItem itemValue="F" itemLabel="Female" />
+			</h:selectOneRadio>
+			<h:message for="gender" style="color: red;" />
+			
+			<h:outputLabel for="email" value="Email : " />
+			<h:inputText id="email" value="#{userInfo.email}" required="true" requiredMessage="Email is Require!" validatorMessage="Invalid email format" >
+				<f:validateRegex pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+			</h:inputText>
+			<h:message for="email" style="color: red;" />
+			
+			<h:outputLabel for="country" value="Country : " />
+			<h:inputText id="country" value="#{userInfo.country}" required="true" requiredMessage="Require Country!">
+			</h:inputText>
+			<h:message for="country" style="color: red;" />
+			
+			<h:outputLabel for="hobby" value="Hobby : " />
+			<h:selectManyCheckbox id="hobby" value="#{userInfo.hobby}">
+			   	<f:selectItem itemValue="1" itemLabel="Reading" />
+			   	<f:selectItem itemValue="2" itemLabel="Coding" />
+			   	<f:selectItem itemValue="3" itemLabel="Sports" />
+			</h:selectManyCheckbox>
+			<h:message for="hobby" style="color: red;" />
+			
+			<!-- 
+			<ui:repeat value = "#{userInfo.hobby}" var = "s">		
+		       #{s}
+		    </ui:repeat> 
+			 -->
+			<h:commandButton value="Submit" action="#{userInfo.submit()}" />
+		</h:panelGrid>
+	</h:form>
+</h:body>
+</html>

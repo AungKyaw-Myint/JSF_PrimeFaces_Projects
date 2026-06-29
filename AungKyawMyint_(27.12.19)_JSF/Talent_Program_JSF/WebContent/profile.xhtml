@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+	<title>Home Page</title>
+</h:head>
+<h:body>
+	<h1>Home Page</h1>
+	<h:form>
+		<h:commandLink action="#{userInfo.login()}" value="Home" /> |
+		<h:commandLink action="#{userInfo.allData()}" value="Profile" /> |
+		<h:commandLink action="#{userInfo.logout()}" value="Logout" />
+	</h:form>
+	<hr />
+	<h:form>
+	<h:dataTable value="#{userInfo.list}" var="lists" border="2" cellspacing="0" width="100%">
+		
+		<h:column>
+			<f:facet name="header">Name</f:facet>
+         #{lists.name}
+      	</h:column>
+		<h:column>
+			<f:facet name="header">Gender</f:facet>
+           #{lists.gender}
+       	</h:column>
+		<h:column>
+			<f:facet name="header">Age</f:facet>
+           #{lists.age}
+       </h:column>
+       <h:column>
+			<f:facet name="header">Email</f:facet>
+         #{lists.email}
+      	</h:column>
+		<h:column>
+			<f:facet name="header">Country</f:facet>
+           #{lists.country}
+       	</h:column>
+       	<h:column> 
+        <f:facet name="header">Update</f:facet>
+            <h:commandLink action="#{userInfo.update(lists.name)}" value="edit" />
+         </h:column>
+         <h:column> 
+             <f:facet name="header">Delete</f:facet>
+             <h:commandLink action="#{userInfo.delete(lists.id)}" value="delete" />
+         </h:column>
+	</h:dataTable>
+	</h:form>
+</h:body>
+</html>
